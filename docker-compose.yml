@@ -1,0 +1,26 @@
+services:
+  backend:
+    build: .
+    command: python -m uvicorn app.main:app --host 0.0.0.0 --port 8000
+    ports:
+      - "9000:8000"
+
+  customer:
+    build: .
+    command: python frontend.py
+    ports:
+      - "8080:8080"
+    environment:
+      API_URL: http://backend:8000
+    depends_on:
+      - backend
+
+  admin:
+    build: .
+    command: python admin_frontend.py
+    ports:
+      - "8081:8081"
+    environment:
+      API_URL: http://backend:8000
+    depends_on:
+      - backend

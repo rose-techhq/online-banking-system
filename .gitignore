@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+htmlcov/
+.coverage
+.env
+.venv/
+banking-env/
+*.db
+.DS_Store
